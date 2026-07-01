@@ -13,10 +13,10 @@ Porque explora el grafo por niveles de forma radial (onda expansiva). Al usar un
 Porque su naturaleza es explorar a ciegas una sola rama hasta el fondo usando una pila (LIFO). Si la primera opción que elige de forma arbitraria lo lleva hacia la meta dando un gran rodeo, el algoritmo la tomará sin saber que quizás al lado (en otra rama no explorada aún) había un camino directo de un solo paso. Por esta razón, DFS no garantiza encontrar la ruta más corta, sino simplemente una ruta válida hacia el destino.
 
 3. ¿Qué ventaja tiene A* frente a BFS?
-La ventaja es la eficiencia y dirección (inteligencia). Mientras BFS se expande en todas las direcciones de forma simétrica (gastando memoria y tiempo procesando nodos inútiles), A* utiliza una heurística para priorizar los nodos que físicamente se acercan más a la meta. Esto reduce drásticamente el espacio de búsqueda.
+Ambas partes se encuentran en el camino corto, pero A* lo hace explorando mucho menos nodos, esto ahorra una gran cantidad de tiempo en procesamiento y memoria. 
 
 4. ¿Qué ocurre si la heurística sobreestima el costo real?
-Si la heurística sobreestima (es decir, estima un costo mayor al real), el algoritmo pierde la garantía de optimidad. Dejará de ser un A* estricto y se comportará de forma "codiciosa" (Greedy), lo que significa que encontrará un camino mucho más rápido, pero no necesariamente el más corto.
+Si la heurística sobreestima el costo real A* deja de garantizar el camino más corto. El algoritmo se vuelve pesimista sobre las rutas, se rinde antes de tiempo y elige un camino peor con tal de terminar rápido. 
 
 5. ¿Por qué es útil imprimir la frontera durante la depuración?
 
