@@ -7,10 +7,10 @@
 #para la opcion B y C de la actividad guiada es: python main2.py
 
 1. ¿Por qué BFS encuentra el camino más corto en grafos sin pesos?
-Porque explora el grafo por niveles de forma radial (onda expansiva). Al usar una cola (FIFO), analiza primero todos los nodos a 1 paso de distancia, luego todos los nodos a 2 pasos, y así sucesivamente. En el momento en que toca la meta, se garantiza que no existía ninguna otra ruta con menos aristas o saltos intermedios.
+Porque explora el grafo por niveles de forma radial (onda expansiva). Al usar una cola (FIFO), analiza primero todos los nodos a 1 paso de distancia, luego todos los nodos a 2 pasos, y así sucesivamente. En el momento en que toca la meta, se garantiza que no existía ninguna otra ruta con menos aristas o saltos intermedios. Además, cada nodo se visita por primera vez mediante la ruta más corta posible desde el origen, lo que asegura un resultado óptimo en grafos sin pesos.
 
 2. ¿Por qué DFS puede encontrar una ruta más larga?
-Porque su naturaleza es explorar a ciegas una sola rama hasta el fondo usando una pila (LIFO). Si la primera opción que elige de forma arbitraria lo lleva hacia la meta dando un gran rodeo, el algoritmo la tomará sin saber que quizás al lado (en otra rama no explorada aún) había un camino directo de un solo paso.
+Porque su naturaleza es explorar a ciegas una sola rama hasta el fondo usando una pila (LIFO). Si la primera opción que elige de forma arbitraria lo lleva hacia la meta dando un gran rodeo, el algoritmo la tomará sin saber que quizás al lado (en otra rama no explorada aún) había un camino directo de un solo paso. Por esta razón, DFS no garantiza encontrar la ruta más corta, sino simplemente una ruta válida hacia el destino.
 
 3. ¿Qué ventaja tiene A* frente a BFS?
 La ventaja es la eficiencia y dirección (inteligencia). Mientras BFS se expande en todas las direcciones de forma simétrica (gastando memoria y tiempo procesando nodos inútiles), A* utiliza una heurística para priorizar los nodos que físicamente se acercan más a la meta. Esto reduce drásticamente el espacio de búsqueda.
